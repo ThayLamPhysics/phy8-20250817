@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập Vật Lý 8: Áp suất khí quyển - Thầy Lâm</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering formulas -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        /* --- Cosmic Theme Styles --- */
+        @keyframes cosmic-bg-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes rainbow-text-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #02041a;
+            color: #f0f0f0; 
+            background-image: linear-gradient(125deg, #02041a, #0d0630, #281a4d, #0d0630, #02041a);
+            background-size: 400% 400%;
+            animation: cosmic-bg-animation 20s ease infinite;
+        }
+
+        #landing-page {
+            background-image: 
+                linear-gradient(125deg, rgba(2, 4, 26, 0.85), rgba(13, 6, 48, 0.85), rgba(40, 26, 77, 0.85), rgba(13, 6, 48, 0.85), rgba(2, 4, 26, 0.85)),
+                url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center center;
+        }
+
+        .cosmic-card {
+            background: rgba(15, 12, 41, 0.6);
+            border: 1px solid rgba(136, 78, 224, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            box-shadow: 0 0 20px rgba(136, 78, 224, 0.2);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .tab {
+            color: #a0a0c0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .tab:hover {
+            color: #fff;
+            border-bottom-color: rgba(136, 78, 224, 0.5);
+        }
+        .tab.active {
+            color: #f0f0f0;
+            font-weight: 600;
+            border-image: linear-gradient(90deg, #884ee0, #33c1ff) 1;
+        }
+
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff79c6, #8be9fd, #50fa7b, #f1fa8c, #ffb86c, #ff79c6);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow-text-animation 8s linear infinite;
+        }
+
+        .main-cta-btn {
+            background: linear-gradient(90deg, #884ee0, #33c1ff, #884ee0);
+            background-size: 200% 200%;
+            transition: all 0.4s ease;
+            animation: rainbow-text-animation 4s linear infinite;
+        }
+        .main-cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(136, 78, 224, 0.7);
+        }
+
+        .secondary-btn {
+            background-color: rgba(136, 78, 224, 0.7);
+            border: 1px solid rgba(136, 78, 224, 1);
+            transition: all 0.2s ease;
+        }
+        .secondary-btn:hover {
+            background-color: rgba(136, 78, 224, 1);
+            box-shadow: 0 0 15px rgba(136, 78, 224, 0.5);
+        }
+
+        /* Animation keyframes */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .pulsing-arrow {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        /* SVG stroke color for dark theme */
+        svg path, svg rect, svg circle {
+            stroke: #a0a0c0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="fixed inset-0 flex flex-col items-center justify-center z-50 transition-opacity duration-1000 p-4">
+        <div class="text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold rainbow-text drop-shadow-lg">Bài giảng: Áp suất khí quyển</h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-200">Môn Vật Lý - Lớp 8</p>
+            <p class="mt-2 text-lg md:text-xl text-gray-300">Với Thầy Lâm</p>
+        </div>
+        <button id="start-learning-btn" class="main-cta-btn mt-12 px-10 py-4 text-white font-bold text-xl rounded-full shadow-lg">
+            Bắt đầu hành trình
+        </button>
+
+        <!-- Advertisement -->
+        <div id="ad-container" class="absolute bottom-4 right-4 bg-black/50 p-2 rounded-lg shadow-2xl max-w-xs w-full transition-transform duration-300 transform scale-100 border border-purple-500/50">
+            <button id="close-ad-btn" class="absolute -top-2 -right-2 bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">&times;</button>
+            <img src="https://i.imgur.com/8ZghNiR.png" alt="Quảng cáo" class="w-full h-auto rounded-md" onerror="this.onerror=null;this.src='https://placehold.co/300x150/cccccc/ffffff?text=Image+Not+Found';">
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="container mx-auto p-4 md:p-8 opacity-0 transition-opacity duration-1000">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold rainbow-text">Áp Suất Khí Quyển</h1>
+            <p class="text-lg text-gray-300 mt-2">Cùng Thầy Lâm khám phá những điều kỳ diệu của không khí nhé!</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="mb-6 border-b border-gray-700">
+            <nav class="flex flex-wrap -mb-px justify-evenly" aria-label="Tabs">
+                <button class="tab active py-4 px-1 text-lg" data-tab="tab-intro">Giới thiệu</button>
+                <button class="tab py-4 px-1 text-lg" data-tab="tab1">Sự Tồn Tại</button>
+                <button class="tab py-4 px-1 text-lg" data-tab="tab2">Thí nghiệm Torricelli</button>
+                <button class="tab py-4 px-1 text-lg" data-tab="tab3">Vận Dụng</button>
+                <button class="tab py-4 px-1 text-lg" data-tab="tab-test">Kiểm tra</button>
+            </nav>
+        </div>
+
+        <!-- Tab Content Area -->
+        <div>
+            <!-- Tab: Giới thiệu -->
+            <div id="tab-intro" class="tab-content active p-6 md:p-8 cosmic-card">
+                <h2 class="text-2xl font-bold text-cyan-300 mb-4">Lời chào từ Thầy Lâm</h2>
+                <p class="text-lg leading-relaxed text-gray-100">
+                    Các em học sinh thân mến! Các em có bao giờ tự hỏi tại sao khi hút một hộp sữa, vỏ hộp lại bị bẹp dúm không? Hay tại sao những chiếc giác hút lại có thể dính chặt vào tường?
+                </p>
+                <p class="mt-4 text-lg leading-relaxed text-gray-100">
+                    Câu trả lời nằm trong một khái niệm vô cùng quen thuộc nhưng cũng đầy bí ẩn: <strong class="text-yellow-300">Áp suất khí quyển</strong>. Giống như cá sống trong nước, chúng ta đang sống dưới đáy của một "đại dương không khí" khổng lồ. Lớp không khí này, dù vô hình, lại có trọng lượng và tạo ra một áp suất cực lớn lên mọi vật.
+                </p>
+                <p class="mt-4 text-lg leading-relaxed text-gray-100">
+                    Trong bài học hôm nay, thầy trò ta sẽ cùng nhau vén bức màn bí mật về sức mạnh vô hình này qua những câu chuyện, thí nghiệm và mô phỏng thú vị. Hãy cùng bắt đầu cuộc hành trình khám phá nhé!
+                </p>
+                <div class="mt-8 text-center">
+                    <a href="https://g.co/gemini/share/b6d16470a151" target="_blank" rel="noopener noreferrer" class="main-cta-btn inline-block px-8 py-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-white font-bold text-lg rounded-full shadow-lg">
+                        Xem câu chuyện ngụ ngôn về Áp Suất
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tab 1: Sự tồn tại của áp suất khí quyển -->
+            <div id="tab1" class="tab-content p-6 md:p-8 cosmic-card">
+                <h2 class="text-2xl font-bold text-cyan-300 mb-4">Chủ đề 1: Sự Tồn Tại Của Áp Suất Khí Quyển</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-pink-300">Tóm tắt kiến thức</h3>
+                        <p class="mb-4 text-gray-200">Trái Đất được bao bọc bởi một lớp không khí dày hàng ngàn kilômét, gọi là khí quyển. Do có trọng lượng, lớp không khí này gây ra một áp suất theo mọi phương lên bề mặt Trái Đất và mọi vật trên đó. Áp suất này được gọi là áp suất khí quyển.</p>
+                        <h3 class="text-xl font-semibold mb-2 text-pink-300">Công thức cơ bản</h3>
+                        <div class="bg-black/20 p-4 rounded-lg text-center text-xl">
+                            <p>$p = \frac{F}{S}$</p>
+                        </div>
+                        <p class="mt-4 text-gray-300">Trong đó: $p$ là áp suất, $F$ là áp lực (lực ép vuông góc với mặt bị ép), $S$ là diện tích mặt bị ép.</p>
+                        <h3 class="text-xl font-semibold mt-4 mb-2 text-pink-300">Ví dụ kinh điển</h3>
+                        <p class="text-gray-200">Đổ đầy nước vào một cốc thủy tinh, dùng một tờ bìa cứng đậy kín miệng cốc rồi lộn ngược cốc xuống. Tờ bìa không rơi ra và nước không chảy xuống do áp suất khí quyển ở bên ngoài tác dụng lên tờ bìa lớn hơn áp suất của cột nước bên trong cốc.</p>
+                        <!-- NEW: Video CTA Button -->
+                        <button id="show-video-btn" class="secondary-btn mt-6 w-full text-white font-semibold py-3 px-4 rounded-lg flex items-center justify-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <span>Xem video thí nghiệm</span>
+                        </button>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-center text-pink-300">Mô phỏng: Thí nghiệm cốc nước</h3>
+                        <div class="bg-black/20 p-4 rounded-lg border border-purple-500/30 aspect-square">
+                            <svg id="svg-tab1" viewBox="0 0 300 300" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#87CEEB; stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#4682B4; stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <g id="glass-group">
+                                    <path id="glass" d="M 100 100 L 110 200 L 190 200 L 200 100" fill="rgba(220, 240, 255, 0.2)" stroke-width="3" />
+                                    <rect id="water" x="102" y="110" width="96" height="90" fill="url(#waterGradient)" />
+                                    <rect id="paper" x="95" y="200" width="110" height="5" fill="#F5F5DC" stroke-width="1"/>
+                                </g>
+                                <g id="explanation-arrows" opacity="0">
+                                    <g class="pulsing-arrow">
+                                        <path d="M 120 240 L 120 215 L 115 220 M 120 215 L 125 220" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                        <path d="M 150 240 L 150 215 L 145 220 M 150 215 L 155 220" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                        <path d="M 180 240 L 180 215 L 175 220 M 180 215 L 185 220" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                        <text x="150" y="255" text-anchor="middle" font-size="14" fill="#FF8F00" font-weight="bold">Áp suất khí quyển</text>
+                                    </g>
+                                    <g>
+                                        <path d="M 150 150 L 150 175 L 145 170 M 150 175 L 155 170" stroke="#eee" stroke-width="2" fill="none"/>
+                                        <text x="150" y="145" text-anchor="middle" font-size="12" fill="#eee">Áp suất cột nước</text>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <button id="animate-tab1" class="secondary-btn mt-4 w-full text-white font-semibold py-2 px-4 rounded-lg">Chạy lại mô phỏng</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Thí nghiệm Torricelli -->
+            <div id="tab2" class="tab-content p-6 md:p-8 cosmic-card">
+                 <h2 class="text-2xl font-bold text-cyan-300 mb-4">Chủ đề 2: Thí nghiệm Torricelli</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-pink-300">Tóm tắt kiến thức</h3>
+                        <p class="mb-4 text-gray-200">Nhà bác học Torricelli (Tô-ri-xe-li) là người đầu tiên đo được độ lớn của áp suất khí quyển. Ông dùng một ống thủy tinh dài khoảng 1m, một đầu kín, đổ đầy thủy ngân vào rồi lộn ngược ống vào một chậu đựng thủy ngân. Cột thủy ngân trong ống tụt xuống và dừng lại ở độ cao khoảng 76cm (760mm). Áp suất khí quyển đã cân bằng với áp suất do cột thủy ngân này gây ra.</p>
+                        <h3 class="text-xl font-semibold mb-2 text-pink-300">Công thức tính</h3>
+                        <div class="bg-black/20 p-4 rounded-lg text-center text-xl">
+                            <p>$p = d \cdot h$</p>
+                        </div>
+                        <p class="mt-4 text-gray-300">Trong đó: $d$ là trọng lượng riêng của thủy ngân ($136000 N/m^3$), $h$ là chiều cao cột thủy ngân (0.76m). Áp suất khí quyển tiêu chuẩn là $p_a \approx 103360 N/m^2$.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-center text-pink-300">Mô phỏng: Thí nghiệm Torricelli</h3>
+                        <div class="bg-black/20 p-4 rounded-lg border border-purple-500/30 aspect-square">
+                            <svg id="svg-tab2" viewBox="0 0 300 300" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="mercuryGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#B0B0B0;" />
+                                        <stop offset="50%" style="stop-color:#F0F0F0;" />
+                                        <stop offset="100%" style="stop-color:#B0B0B0;" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M 50 250 Q 150 280 250 250 L 240 270 L 60 270 Z" fill="#555" stroke-width="2"/>
+                                <rect x="55" y="230" width="190" height="20" fill="url(#mercuryGradient)"/>
+                                <g id="tube-group" transform="translate(0, -150) rotate(0 150 240)">
+                                    <rect id="tube" x="140" y="40" width="20" height="200" fill="rgba(220, 240, 255, 0.2)" stroke-width="2"/>
+                                    <rect id="mercury-column" x="142" y="42" width="16" height="196" fill="url(#mercuryGradient)"/>
+                                </g>
+                                <g id="torricelli-pressure" opacity="0" class="pulsing-arrow">
+                                    <path d="M 80 210 L 80 230 L 75 225 M 80 230 L 85 225" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                    <path d="M 220 210 L 220 230 L 215 225 M 220 230 L 225 225" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                    <text x="150" y="200" text-anchor="middle" font-size="14" fill="#FF8F00" font-weight="bold">Áp suất khí quyển</text>
+                                </g>
+                                <g id="height-label" opacity="0">
+                                    <path d="M 200 78 L 200 230" stroke="#ff79c6" stroke-width="1.5" stroke-dasharray="4"/>
+                                    <path d="M 195 78 L 205 78" stroke="#ff79c6" stroke-width="1.5"/>
+                                    <path d="M 195 230 L 205 230" stroke="#ff79c6" stroke-width="1.5"/>
+                                    <text x="210" y="154" font-size="14" fill="#ff79c6" font-weight="bold">h = 76cm</text>
+                                </g>
+                                <text id="vacuum-label" x="150" y="65" text-anchor="middle" font-size="12" fill="#eee" opacity="0">Chân không</text>
+                            </svg>
+                        </div>
+                         <button id="animate-tab2" class="secondary-btn mt-4 w-full text-white font-semibold py-2 px-4 rounded-lg">Chạy lại mô phỏng</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Vận dụng -->
+            <div id="tab3" class="tab-content p-6 md:p-8 cosmic-card">
+                <h2 class="text-2xl font-bold text-cyan-300 mb-4">Chủ đề 3: Vận Dụng Trong Đời Sống</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-pink-300">Tóm tắt kiến thức</h3>
+                        <p class="mb-4 text-gray-200">Áp suất khí quyển có rất nhiều ứng dụng trong thực tế. Sự chênh lệch áp suất giữa bên trong và bên ngoài một vật tạo ra lực ép, giúp chúng ta thực hiện nhiều công việc.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-200">
+                            <li><strong>Uống nước bằng ống hút:</strong> Khi hút, ta làm giảm áp suất trong ống, áp suất khí quyển bên ngoài sẽ đẩy nước vào ống và lên miệng.</li>
+                            <li><strong>Giác hút (suction cup):</strong> Khi ấn giác hút vào bề mặt phẳng, không khí bên trong bị đẩy ra. Áp suất khí quyển bên ngoài lớn hơn sẽ ép chặt giác hút vào bề mặt.</li>
+                            <li><strong>Cơ thể người:</strong> Áp suất bên trong cơ thể chúng ta cân bằng với áp suất khí quyển bên ngoài, giúp chúng ta không bị nó "nghiền nát".</li>
+                        </ul>
+                        <h3 class="text-xl font-semibold mt-4 mb-2 text-pink-300">Ví dụ: Giác hút</h3>
+                        <p class="text-gray-200">Một chiếc giác hút có diện tích $10 cm^2 = 0.001 m^2$. Nếu ta tạo được chân không hoàn hảo bên trong, áp suất khí quyển ($ \approx 100000 N/m^2$) sẽ tạo ra một lực giữ là $F = p \cdot S = 100000 \cdot 0.001 = 100 N$, tương đương với việc treo một vật nặng 10kg!</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-center text-pink-300">Mô phỏng: Giác hút</h3>
+                        <div class="bg-black/20 p-4 rounded-lg border border-purple-500/30 aspect-square">
+                            <svg id="svg-tab3" viewBox="0 0 300 300" class="w-full h-full">
+                                <rect x="220" y="0" width="80" height="300" fill="#222" />
+                                <rect x="220" y="0" width="5" height="300" fill="#111"/>
+                                <text x="260" y="280" text-anchor="middle" font-size="14" fill="#888">Bức tường</text>
+                                <path id="suction-cup" d="M 220 150 C 150 120, 150 180, 220 150 Z" fill="#FF6347" stroke-width="2"/>
+                                <g id="air-particles">
+                                    <circle cx="180" cy="140" r="3" fill="#87CEEB" class="air-particle"/>
+                                    <circle cx="195" cy="155" r="3" fill="#87CEEB" class="air-particle"/>
+                                    <circle cx="175" cy="165" r="3" fill="#87CEEB" class="air-particle"/>
+                                    <text id="air-text" x="185" y="155" text-anchor="middle" font-size="12" fill="#eee">Không khí</text>
+                                </g>
+                                <g id="cup-pressure-arrows" opacity="0" class="pulsing-arrow">
+                                    <path d="M 120 130 L 150 130 L 145 125 M 150 130 L 145 135" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                    <path d="M 110 150 L 140 150 L 135 145 M 140 150 L 135 155" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                    <path d="M 120 170 L 150 170 L 145 165 M 150 170 L 145 175" stroke="#FFC107" stroke-width="3" fill="none"/>
+                                    <text x="70" y="155" font-size="14" fill="#FF8F00" font-weight="bold">Áp suất khí quyển</text>
+                                </g>
+                                <text id="vacuum-text" x="195" y="155" text-anchor="middle" font-size="12" fill="#eee" opacity="0">Áp suất thấp</text>
+                            </svg>
+                        </div>
+                        <button id="animate-tab3" class="secondary-btn mt-4 w-full text-white font-semibold py-2 px-4 rounded-lg">Chạy lại mô phỏng</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Kiểm tra -->
+            <div id="tab-test" class="tab-content p-6 md:p-8 cosmic-card">
+                <h2 class="text-2xl font-bold text-cyan-300 mb-4">Bài Kiểm Tra Trắc Nghiệm</h2>
+                <p class="mb-4 text-gray-200">Hãy cùng làm một vài câu hỏi để củng cố kiến thức đã học nhé. Chúc các em làm bài tốt!</p>
+                <div class="w-full h-[600px] border-2 border-purple-500/50 rounded-lg overflow-hidden">
+                    <iframe src="https://testapsuatkhiquyen.netlify.app/" class="w-full h-full" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Video Modal -->
+    <div id="video-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+        <div class="cosmic-card w-full max-w-3xl relative">
+            <button id="close-modal-btn" class="absolute -top-3 -right-3 bg-pink-600 text-white rounded-full w-9 h-9 flex items-center justify-center text-xl font-bold z-10">&times;</button>
+            <div class="aspect-w-16 aspect-h-9 bg-black rounded-lg overflow-hidden">
+                <iframe id="youtube-iframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Landing Page Logic ---
+            const landingPage = document.getElementById('landing-page');
+            const mainContent = document.getElementById('main-content');
+            const startBtn = document.getElementById('start-learning-btn');
+            const adContainer = document.getElementById('ad-container');
+            const closeAdBtn = document.getElementById('close-ad-btn');
+
+            startBtn.addEventListener('click', () => {
+                landingPage.style.opacity = '0';
+                setTimeout(() => {
+                    landingPage.style.display = 'none';
+                    mainContent.style.opacity = '1';
+                }, 1000);
+            });
+
+            closeAdBtn.addEventListener('click', () => {
+                adContainer.style.transform = 'scale(0)';
+                setTimeout(() => { adContainer.style.display = 'none'; }, 300);
+            });
+
+            // --- Tabs Logic ---
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+            
+            // --- Video Modal Logic ---
+            const showVideoBtn = document.getElementById('show-video-btn');
+            const videoModal = document.getElementById('video-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const youtubeIframe = document.getElementById('youtube-iframe');
+            const videoSrc = "https://www.youtube.com/embed/R32NFl1JJ_0";
+
+            showVideoBtn.addEventListener('click', () => {
+                youtubeIframe.src = videoSrc + "?autoplay=1&rel=0";
+                videoModal.classList.remove('hidden');
+                videoModal.classList.add('flex');
+            });
+
+            function closeModal() {
+                youtubeIframe.src = ""; // Stop the video
+                videoModal.classList.add('hidden');
+                videoModal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+
+            videoModal.addEventListener('click', (event) => {
+                if (event.target === videoModal) {
+                    closeModal();
+                }
+            });
+
+
+            // --- SVG Animations ---
+            const animateTab1Btn = document.getElementById('animate-tab1');
+            const glassGroup = document.getElementById('glass-group');
+            const explanationArrows = document.getElementById('explanation-arrows');
+
+            function animateTab1() {
+                glassGroup.style.transition = 'none';
+                explanationArrows.style.transition = 'none';
+                glassGroup.style.transform = 'rotate(0deg)';
+                glassGroup.style.transformOrigin = '150px 150px';
+                explanationArrows.style.opacity = '0';
+
+                setTimeout(() => {
+                    glassGroup.style.transition = 'transform 2s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+                    glassGroup.style.transform = 'rotate(180deg)';
+                }, 500);
+
+                setTimeout(() => {
+                    explanationArrows.style.transition = 'opacity 1.5s ease-in';
+                    explanationArrows.style.opacity = '1';
+                }, 2500);
+            }
+            animateTab1Btn.addEventListener('click', animateTab1);
+
+            const animateTab2Btn = document.getElementById('animate-tab2');
+            const tubeGroup = document.getElementById('tube-group');
+            const mercuryColumn = document.getElementById('mercury-column');
+            const torricelliPressure = document.getElementById('torricelli-pressure');
+            const heightLabel = document.getElementById('height-label');
+            const vacuumLabel = document.getElementById('vacuum-label');
+            
+            function animateTab2() {
+                [tubeGroup, mercuryColumn, torricelliPressure, heightLabel, vacuumLabel].forEach(el => el.style.transition = 'none');
+                tubeGroup.style.transform = 'translate(0, -150px) rotate(0 150 240)';
+                mercuryColumn.setAttribute('y', '42');
+                mercuryColumn.setAttribute('height', '196');
+                torricelliPressure.style.opacity = '0';
+                heightLabel.style.opacity = '0';
+                vacuumLabel.style.opacity = '0';
+
+                setTimeout(() => {
+                    tubeGroup.style.transition = 'transform 2s ease-out';
+                    tubeGroup.style.transform = 'translate(0, 0) rotate(180deg 150 240)';
+                }, 500);
+
+                setTimeout(() => {
+                    mercuryColumn.style.transition = 'y 1.5s ease-in-out, height 1.5s ease-in-out';
+                    mercuryColumn.setAttribute('y', '78'); 
+                    mercuryColumn.setAttribute('height', '160');
+                }, 2800);
+                
+                setTimeout(() => {
+                    torricelliPressure.style.transition = 'opacity 1s';
+                    heightLabel.style.transition = 'opacity 1s';
+                    vacuumLabel.style.transition = 'opacity 1s';
+                    torricelliPressure.style.opacity = '1';
+                    heightLabel.style.opacity = '1';
+                    vacuumLabel.style.opacity = '1';
+                }, 4300);
+            }
+            animateTab2Btn.addEventListener('click', animateTab2);
+
+            const animateTab3Btn = document.getElementById('animate-tab3');
+            const suctionCup = document.getElementById('suction-cup');
+            const airParticles = document.getElementById('air-particles');
+            const cupPressureArrows = document.getElementById('cup-pressure-arrows');
+            const vacuumText = document.getElementById('vacuum-text');
+            const airText = document.getElementById('air-text');
+
+            const cupPathStart = "M 220 150 C 150 120, 150 180, 220 150 Z";
+            const cupPathEnd = "M 220 150 C 200 130, 200 170, 220 150 Z";
+
+            function animateTab3() {
+                [suctionCup, airParticles, cupPressureArrows, vacuumText, airText].forEach(el => el.style.transition = 'none');
+                suctionCup.setAttribute('d', cupPathStart);
+                airParticles.style.opacity = '1';
+                airParticles.style.transform = 'translateX(0px)';
+                cupPressureArrows.style.opacity = '0';
+                vacuumText.style.opacity = '0';
+                airText.style.opacity = '1';
+
+                setTimeout(() => {
+                    suctionCup.style.transition = 'd 1s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+                    airParticles.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+                    airText.style.transition = 'opacity 0.5s';
+                    
+                    suctionCup.setAttribute('d', cupPathEnd);
+                    airParticles.style.transform = 'translateX(-40px)';
+                    airParticles.style.opacity = '0';
+                    airText.style.opacity = '0';
+                }, 500);
+
+                setTimeout(() => {
+                    cupPressureArrows.style.transition = 'opacity 1s';
+                    vacuumText.style.transition = 'opacity 1s';
+                    cupPressureArrows.style.opacity = '1';
+                    vacuumText.style.opacity = '1';
+                }, 1500);
+            }
+            animateTab3Btn.addEventListener('click', animateTab3);
+
+            const activeTabId = document.querySelector('.tab.active').dataset.tab;
+            if (document.getElementById(activeTabId)?.offsetParent !== null) {
+                switch(activeTabId) {
+                    case 'tab1': animateTab1(); break;
+                    case 'tab2': animateTab2(); break;
+                    case 'tab3': animateTab3(); break;
+                }
+            }
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    setTimeout(() => {
+                        switch(tab.dataset.tab) {
+                            case 'tab1': animateTab1(); break;
+                            case 'tab2': animateTab2(); break;
+                            case 'tab3': animateTab3(); break;
+                        }
+                    }, 100);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
